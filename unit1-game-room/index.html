@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 1 Game Room</title>
+<title>PATHS Extended</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -34,9 +34,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 @media(max-width:520px){.burst{width:64px;height:64px;top:10px}.burst b{font-size:12px}}
 </style>
 <header class="mast">
-  <h1>Unit 1 Game Room</h1>
-  <p>Games and activities for Unit 1, Lessons 1 to 6: rules, compliments, listening, fair play and manners. Pick a lesson, then pick a game.</p>
-  <div class="burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon fill="#ffd60a" stroke="#13201f" stroke-width="3" points="50,2 60,22 82,12 78,36 98,46 80,60 90,82 66,80 58,98 46,82 26,94 26,70 4,64 18,46 6,26 30,26 34,4"/></svg><b>18<br>games!</b></div>
+  <h1>PATHS Extended</h1>
+  <p>Games and activities that extend PATHS Unit 1, Lessons 1 to 6: rules, compliments, listening, fair play and manners. Pick a lesson, then pick a game.</p>
+  <div class="burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon fill="#ffd60a" stroke="#13201f" stroke-width="3" points="50,2 60,22 82,12 78,36 98,46 80,60 90,82 66,80 58,98 46,82 26,94 26,70 4,64 18,46 6,26 30,26 34,4"/></svg><b>Games +<br>sheets!</b></div>
 </header>
 
 <style>
@@ -105,6 +105,22 @@ input[type=text],input[type=number]{border:3px solid var(--line);border-radius:1
 .result{font-family:"Lilita One";font-size:clamp(34px,7vw,52px);text-align:center;margin:14px 0;color:var(--teal);min-height:60px}
 .die{width:96px;height:96px;margin:0 auto}
 .note{color:var(--mute);font-size:14px;font-weight:700;margin-top:12px}
+.stage{font-size:clamp(26px,5vw,44px);font-weight:900;line-height:1.25;text-align:center;background:var(--soft);border:3px dashed var(--line);border-radius:16px;padding:clamp(18px,4vw,34px);margin:0 0 16px}
+.ss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.side{border:4px solid var(--line);border-radius:16px;padding:16px;text-align:center;color:#13201f;transition:opacity .2s,transform .2s}
+.side h3{font-size:clamp(34px,7vw,56px)}.side p{margin:6px 0 0;font-weight:900;font-size:clamp(18px,3vw,24px)}
+.side.dim{opacity:.3}.side.win{transform:scale(1.03);box-shadow:6px 6px 0 var(--line)}
+.ws{background:#fff;color:#111;border:2px solid var(--line);border-radius:8px;padding:28px;font-size:15px}
+.ws h2{font-size:30px;margin:0}.ws h3{font-size:19px;margin:18px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}
+.ws .nd{display:flex;gap:24px;margin:10px 0 4px;font-weight:800}.ws .nd span{flex:1;border-bottom:1.5px solid #111;padding-bottom:2px}
+.ws ol{margin:6px 0;padding-left:24px}.ws li{margin:0 0 10px;break-inside:avoid}
+.ws .ch{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:3px}
+.ws .ch span::before{content:"\25CB  ";}.ws.key .ch .a::before{content:"\25CF  "}.ws.key .ch .a{font-weight:900;text-decoration:underline}
+.ws .ln{border-bottom:1.5px solid #111;height:30px}.ws .bx{border:1.5px solid #111;border-radius:6px;height:90px;margin-top:4px}
+.ws .kh{display:none}.ws.key .kh{display:inline;color:#0d8f8a;font-weight:900}
+.opts-ws{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
+.opts-ws label{display:flex;gap:8px;align-items:center;font-weight:800;min-height:44px}.opts-ws input{width:22px;height:22px}
+@media print{.mast,.crumbs,.noprint{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}.card{border:0;box-shadow:none;padding:0;margin:0}.ws{border:0;padding:0}}
 </style>
 </main>
 
@@ -184,6 +200,7 @@ const L=[
   {s:"\"Great idea,\" said with arms crossed and a sarcastic voice.",o:["They don't mean it (rude)","They mean it (polite)"],x:"Crossed arms and a sarcastic voice send the opposite message."},
   {s:"\"Can I play too?\" asked with a soft voice and a smile.",o:["They mean it (polite)","They don't mean it (rude)"],x:"A soft voice and a smile make it a polite question."}]}]}];
 
+const EXTRA=[{id:"move",ty:"move",t:"Stand or Sit",d:"Whole-class game for the big screen: stand for one answer, sit for the other."},{id:"sheet",ty:"sheet",t:"Printable Worksheet",d:"Turn this lesson's games into a worksheet, with an answer key."}];
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -209,7 +226,7 @@ function lesson(l){
  crumbs(l);
  const i=l.n-1;
  V().innerHTML=`<section class="card"><span class="chip">Unit 1 · Lesson ${l.n}</span><h2>${esc(l.t)}</h2><p class="lede">${esc(l.q)}</p>
- <div class="grid" style="margin-bottom:0">${l.g.map(g=>`<button class="tile" data-go="l${l.n}-${g.id}"><span class="num" style="background:${C[i]}">${g.ty==="quiz"||g.ty==="sort"?"?":"+"}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><span class="stars">${best[g.id]!==undefined?`<span class="chip">Best: ${esc(best[g.id])}</span>`:`<span class="chip">${g.ty==="quiz"||g.ty==="sort"?"Game":"Activity"}</span>`}</span></button>`).join("")}</div></section>`;
+ <div class="grid" style="margin-bottom:0">${l.g.concat(EXTRA).map(g=>`<button class="tile" data-go="l${l.n}-${g.id}"><span class="num" style="background:${C[i]}">${g.ty==="quiz"||g.ty==="sort"?"?":g.ty==="move"?"!":g.ty==="sheet"?"P":"+"}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><span class="stars">${best[g.id]!==undefined?`<span class="chip">Best: ${esc(best[g.id])}</span>`:`<span class="chip">${g.ty==="quiz"||g.ty==="sort"?"Game":g.ty==="move"?"Whole class":g.ty==="sheet"?"Print":"Activity"}</span>`}</span></button>`).join("")}</div></section>`;
 }
 function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span><h2>${esc(g.t)}</h2><p class="lede">${esc(g.d)}</p>`}
 
@@ -374,14 +391,71 @@ function rpsPlay(me){
  $("#rps").textContent=me===cpu?`Both picked ${me}. Tie! Go again.`:win[me]===cpu?`${me} beats ${cpu}. You win!`:`${cpu} beats ${me}. Computer wins!`;
 }
 
+/* --- Stand or Sit --- */
+function move(l,g){
+ crumbs(l,g);const it=[];
+ l.g.forEach(x=>{
+  if(x.ty==="sort")x.items.forEach(d=>{const a=x.bins[d[1]][0];let b,st;if(x.bins.length===2){b=x.bins[1-d[1]][0];st=d[1]===0}else{const o=x.bins.filter((_,k)=>k!==d[1]);b=o[Math.floor(Math.random()*o.length)][0];st=Math.random()<.5}it.push({s:d[0],stand:st?a:b,sit:st?b:a,ans:st?0:1,x:d[2]||""})});
+  else if(x.ty==="quiz")x.items.forEach(d=>{const w=d.o[1+Math.floor(Math.random()*(d.o.length-1))],st=Math.random()<.5;it.push({s:d.s,stand:st?d.o[0]:w,sit:st?w:d.o[0],ans:st?0:1,x:d.x})});
+ });
+ cur={l,g,items:shuf(it).slice(0,10),i:0};mstep();
+}
+function mstep(){
+ const {l,g,items,i}=cur,d=items[i];
+ V().innerHTML=`<section class="card" aria-live="polite">${head(l,g)}
+ <div class="meta"><span>${i+1} / ${items.length}</span><span>Everyone choose, then reveal!</span></div>
+ <p class="stage">${esc(d.s)}</p>
+ <div class="ss"><div class="side" id="s0" style="background:#ffd60a"><h3>Stand</h3><p>${esc(d.stand)}</p></div><div class="side" id="s1" style="background:#3dc1d3"><h3>Sit</h3><p>${esc(d.sit)}</p></div></div>
+ <div id="fb"></div>
+ <div class="row">${sayBtn(d.s+". Stand if: "+d.stand+". Sit if: "+d.sit)}<button class="btn" data-act="reveal">Reveal</button></div></section>`;
+}
+function reveal(){
+ const d=cur.items[cur.i];
+ $("#s"+d.ans).classList.add("win");$("#s"+(1-d.ans)).classList.add("dim");
+ $("#fb").innerHTML=`<div class="fb"><b>${d.ans===0?"Stand up!":"Sit down!"}</b><p>${esc(d.x)}</p></div>`;
+ const r=document.querySelector('[data-act="reveal"]');r.dataset.act=cur.i+1<cur.items.length?"mnext":"mdone";r.textContent=cur.i+1<cur.items.length?"Next":"Finish";r.focus();
+}
+function mdone(){const {l,g}=cur;best.move=best.move||"played";V().innerHTML=`<section class="card end">${head(l,g)}<div class="big">Done!</div><p>Great moving and thinking, everyone.</p><div class="row"><button class="btn" data-go="l${l.n}-move" data-again="1">Play again (new mix)</button><button class="btn alt" data-go="l${l.n}-sheet">Make the worksheet</button></div></section>`}
+
+/* --- Printable worksheet --- */
+const LET="ABCD";
+function sheet(l,g){
+ crumbs(l,g);
+ const parts=l.g.map((x,k)=>({k,t:x.t}));
+ cur={l,g,on:parts.map(()=>true),key:false,mix:l.g.map(x=>x.ty==="sort"?shuf(x.items):x.ty==="quiz"?shuf(x.items).map(d=>({s:d.s,o:shuf(d.o.map((t,j)=>({t,ok:j===0})))})):null)};
+ V().innerHTML=`<section class="card"><div class="noprint">${head(l,g)}
+ <p style="font-weight:800;margin:0">Choose the parts to include:</p>
+ <div class="opts-ws">${parts.map(p=>`<label><input type="checkbox" data-part="${p.k}" checked> ${esc(p.t)}</label>`).join("")}<label><input type="checkbox" id="keyon"> Show answer key</label></div>
+ <div class="row" style="margin:0 0 16px"><button class="btn" data-act="print">Print worksheet</button><button class="btn ghost" data-go="l${l.n}-sheet" data-again="1">Mix up the order</button></div>
+ <p class="note" id="pmsg">Tip: in the print window, choose "Save as PDF" to keep a copy. Printing works on the GitHub link; some previews block it.</p></div>
+ <div id="ws"></div></section>`;
+ drawSheet();
+}
+function drawSheet(){
+ const {l}=cur;let n=0;
+ const sec=l.g.map((x,k)=>{
+  if(!cur.on[k])return "";
+  n++;let body="";
+  if(x.ty==="sort")body=`<p>Circle the right answer.</p><ol>${cur.mix[k].map(d=>`<li>${esc(d[0])}<div class="ch">${x.bins.map((b,j)=>`<span class="${j===d[1]?"a":""}">${esc(b[0])}</span>`).join("")}</div></li>`).join("")}</ol>`;
+  else if(x.ty==="quiz")body=`<p>Fill in the circle next to the best answer.</p><ol>${cur.mix[k].map(d=>`<li>${esc(d.s)}<div class="ch">${d.o.map(o=>`<span class="${o.ok?"a":""}">${esc(o.t)}</span>`).join("")}</div></li>`).join("")}</ol>`;
+  else if(x.ty==="maker")body=`<p>Write a compliment for each kind.</p><ol>${Object.keys(CN).map(c=>`<li>${CN[c]}: ${esc(ST[c][0])}<div class="ln"></div><span class="kh">Example: ${esc(ST[c][0]+EX[c][0])}</span></li>`).join("")}</ol>`;
+  else if(x.ty==="bag")body=`<p>Write two compliments for our Student of the Week, then say how getting a compliment makes you feel.</p><ol><li>Compliment 1<div class="ln"></div></li><li>Compliment 2<div class="ln"></div></li><li>When I get a compliment I feel<div class="ln"></div></li></ol>`;
+  else if(x.ty==="echo")body=`<p>Good listeners do 3 things. Write them.</p><ol><li><div class="ln"></div><span class="kh">Look at the person who is talking.</span></li><li><div class="ln"></div><span class="kh">Be quiet while the other person is talking.</span></li><li><div class="ln"></div><span class="kh">Focus on what the person is telling you.</span></li></ol>`;
+  else if(x.ty==="disc")body=`<p>Work as a team. Listen to everyone before you write.</p><ol><li>Total number of pets in our group<div class="ln"></div></li><li>A food everyone in our group likes<div class="ln"></div></li><li>A book or story everyone has read or heard<div class="ln"></div></li><li>How many ride in a car? ____ How many ride a van or bus? ____</li></ol>`;
+  else if(x.ty==="first")body=`<p>Write or draw 2 fair ways to decide who goes first.</p><ol><li><div class="bx"></div></li><li><div class="bx"></div></li></ol><span class="kh">Examples: rock, paper, scissors; flip a coin; roll a die; the person who went last before goes first.</span>`;
+  return `<h3>Part ${LET[n-1]||n}: ${esc(x.t)}</h3>${body}`;
+ }).join("");
+ $("#ws").innerHTML=`<div class="ws${cur.key?" key":""}"><h2>Lesson ${l.n}: ${esc(l.t)}${cur.key?" (Answer key)":""}</h2><p style="margin:4px 0 0;font-weight:700">${esc(l.q)}</p><div class="nd"><span>Name:</span><span>Date:</span></div>${sec||"<p>Pick at least one part above.</p>"}</div>`;
+}
+
 /* ---------- routing ---------- */
 function route(){
  const h=(location.hash||"").slice(1),m=h.match(/^l(\d)(?:-(\w+))?$/),l=m&&L[+m[1]-1];
  try{speechSynthesis.cancel()}catch(e){}
  if(!l){home();return}
- const g=m[2]&&l.g.find(x=>x.id===m[2]);
+ const g=m[2]&&l.g.concat(EXTRA).find(x=>x.id===m[2]);
  if(!g){lesson(l);window.scrollTo(0,0);return}
- ({quiz:play,sort:play,maker,bag:bagView,echo,disc,first})[g.ty](l,g);
+ ({quiz:play,sort:play,maker,bag:bagView,echo,disc,first,move,sheet})[g.ty](l,g);
  window.scrollTo(0,0);
 }
 document.addEventListener("click",e=>{
@@ -402,6 +476,10 @@ document.addEventListener("click",e=>{
  else if(a==="addc"){if(addBag($("#nc").value)){$("#nc").value="";drawBag()}}
  else if(a==="copybag"){copy((sotw?`Compliments for ${sotw}:\n`:"")+bag.map(x=>"- "+x).join("\n"),t)}
  else if(a==="clearbag"){if(t.dataset.sure){bag=[];store.set("bag",bag);drawBag();t.textContent="Empty the bag";delete t.dataset.sure}else{t.dataset.sure=1;t.textContent="Tap again to empty"}}
+ else if(a==="reveal")reveal();
+ else if(a==="mnext"){cur.i++;mstep()}
+ else if(a==="mdone")mdone();
+ else if(a==="print"){try{window.print()}catch(e){$("#pmsg").textContent="Printing is blocked in this preview. Open the GitHub link to print."}}
  else if(a==="hear")hear();
  else if(a==="show")show();
  else if(a==="nextecho"){cur.round++;newEcho()}
@@ -412,14 +490,14 @@ document.addEventListener("click",e=>{
  else if(a==="coin"){const h=Math.random()<.5;$("#coin").textContent=h?`Heads! ${nm("p1")} goes first.`:`Tails! ${nm("p2")} goes first.`}
  else if(a==="dice"){let x,y;do{x=1+Math.floor(Math.random()*6);y=1+Math.floor(Math.random()*6)}while(x===y&&Math.random()<.5);$("#dice").innerHTML=`<div style="text-align:center;font-weight:900">${die(x)}${esc(nm("p1"))}</div><div style="text-align:center;font-weight:900">${die(y)}${esc(nm("p2"))}</div>`;$("#dres").textContent=x===y?"A tie! Roll again.":`${x>y?nm("p1"):nm("p2")} goes first!`}
 });
-function curLG(){const m=location.hash.slice(1).match(/^l(\d)-(\w+)$/),l=L[+m[1]-1];return [l,l.g.find(x=>x.id===m[2])]}
+function curLG(){const m=location.hash.slice(1).match(/^l(\d)-(\w+)$/),l=L[+m[1]-1];return [l,l.g.concat(EXTRA).find(x=>x.id===m[2])]}
 document.addEventListener("input",e=>{
  const id=e.target.id;
  if(id==="to"||id==="end")prev();
  else if(id==="sotw"){sotw=e.target.value;store.set("sotw",sotw)}
  else if(id==="food"||id==="book")saveDisc();
 });
-document.addEventListener("change",e=>{if(e.target.id==="fall")saveDisc()});
+document.addEventListener("change",e=>{if(e.target.id==="fall")saveDisc();else if(e.target.dataset.part!==undefined){cur.on[+e.target.dataset.part]=e.target.checked;drawSheet()}else if(e.target.id==="keyon"){cur.key=e.target.checked;drawSheet()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="nc")document.querySelector('[data-act="addc"]').click();if(e.target.id==="pn")document.querySelector('[data-act="addpet"]').click();if(e.target.id==="end")document.querySelector('[data-act="addbag"]').click()}});
 window.addEventListener("hashchange",route);
 route();
